@@ -1,0 +1,182 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "hh-analysis | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5110/"
+    }
+  ],
+  "paths": {
+    "/hh-demo/vacancies/{id}": {
+      "get": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "GetHhVacancyDemo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/db-health": {
+      "get": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "GetDatabaseHealth",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/job-offers": {
+      "get": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "ListJobOffers",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/job-offers/{id}": {
+      "get": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "GetJobOffer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/job-offers/hh/{hhId}": {
+      "get": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "GetJobOfferByHhId",
+        "parameters": [
+          {
+            "name": "hhId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/crawler/start": {
+      "post": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "StartCrawler",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/crawler/stop": {
+      "post": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "StopCrawler",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/crawler/status": {
+      "get": {
+        "tags": [
+          "hh-analysis"
+        ],
+        "operationId": "GetCrawlerStatus",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "hh-analysis"
+    }
+  ]
+}
