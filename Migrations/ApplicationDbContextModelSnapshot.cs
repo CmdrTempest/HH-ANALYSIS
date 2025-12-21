@@ -170,27 +170,30 @@ namespace hh_analysis.Migrations
                     b.ToTable("skills", (string)null);
                 });
 
-            modelBuilder.Entity("hh_analysis.Models.WeatherReading", b =>
+            modelBuilder.Entity("hh_analysis.Models.Scaffold.User", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("UserId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(320)
+                        .HasColumnType("character varying(320)");
 
-                    b.Property<string>("Summary")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("text");
 
-                    b.Property<int>("TemperatureC")
-                        .HasColumnType("integer");
+                    b.HasKey("UserId");
 
-                    b.HasKey("Id");
+                    b.HasIndex("Email")
+                        .IsUnique();
 
-                    b.ToTable("weather_readings", (string)null);
+                    b.ToTable("users", (string)null);
                 });
 
             modelBuilder.Entity("hh_analysis.Models.Scaffold.ApiDatum", b =>
